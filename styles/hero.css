@@ -1,0 +1,31 @@
+/* WHAT THIS FILE IS: the dark opening with your name, the headline and the matrix. */
+.hero { background: var(--deep); color: var(--deep-text); }
+
+.hero-inside {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--page-edge) clamp(3rem, 6vw, 5rem);
+}
+
+.hero h1 { font-size: var(--size-title); font-weight: 600; }
+.headline {
+  margin-top: 1.25rem;
+  font-size: var(--size-headline);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.intro { max-width: 34rem; margin-top: 1.75rem; color: var(--deep-soft); }
+
+.hero-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.75rem; }
+.hero-links a { color: var(--deep-text); font-weight: 600; }
+.hero-links a:focus-visible { color: var(--here-text); }
+
+@media (max-width: 64rem) {
+  .hero-inside { grid-template-columns: minmax(0, 1fr); }
+}

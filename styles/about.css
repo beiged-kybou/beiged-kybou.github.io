@@ -1,0 +1,11 @@
+/* WHAT THIS FILE IS: the About section, with the portrait. */
+.section-about { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+.portrait { width: 100%; max-width: 24rem; border-radius: var(--corner); }
+.about-words { max-width: 42rem; }
+.about-words p { margin-top: 1.125rem; }
+.about-words h2 + p { font-size: var(--size-lead); line-height: 1.45; }
+
+@media (max-width: 52rem) {
+  .section-about { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 16rem; }
+}

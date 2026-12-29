@@ -1,0 +1,11 @@
+/* WHAT THIS FILE IS: the GitHub calendar. Its colours are --day-0 to --day-4 in tokens.css. */
+.activity-summary { font-size: var(--size-lead); line-height: 1.45; }
+.calendar { margin-top: 1.5rem; overflow-x: auto; }
+.calendar svg { display: block; }
+.calendar text { fill: var(--soft); font: 400 12px var(--font); }
+.calendar:focus-visible { background: none; }
+.day-0 { fill: var(--day-0); }
+.day-1 { fill: var(--day-1); }
+.day-2 { fill: var(--day-2); }
+.day-3 { fill: var(--day-3); }
+.day-4 { fill: var(--day-4); }

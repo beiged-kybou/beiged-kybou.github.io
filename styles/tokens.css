@@ -1,0 +1,65 @@
+/*
+  WHAT THIS FILE IS
+    Every colour, size and font of the website. Change a value here and it changes everywhere.
+    The teal is the colour of the jacket in the portrait.
+
+  ONE RULE THAT HOLDS THE DESIGN TOGETHER
+    Yellow marks a place in the matrix, or where the keyboard is. Do not use it for decoration.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* the dark opening, the same in light and dark mode */
+  --deep: #0d3331;
+  --deep-cell: #17504c;
+  --deep-line: #5d9189;
+  --deep-text: #f1f8f6;
+  --deep-soft: #b3d1ca;
+
+  /* you are here */
+  --here: #ffc72c;
+  --here-text: #0a2221;
+
+  /* the rest of the page */
+  --page: #f3f8f6;
+  --text: #0a2221;
+  --soft: #47605c;
+  --line: #c3d5d0;
+  --link: #0b5f58;
+
+  /* the GitHub calendar, from quiet to busy */
+  --day-0: #a9beb9;
+  --day-1: #86b8ae;
+  --day-2: #4a938a;
+  --day-3: #1c6d65;
+  --day-4: #0a3f3b;
+
+  --font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif;
+
+  --size-small: 0.9375rem;
+  --size-body: 1.125rem;
+  --size-lead: 1.3125rem;
+  --size-title: 1.375rem;
+  --size-section: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  --size-headline: clamp(2.625rem, 1.6rem + 3.6vw, 4.5rem);
+
+  --page-width: 80rem;
+  --page-edge: clamp(1.25rem, 5vw, 4rem);
+  --section-space: clamp(4rem, 9vw, 7.5rem);
+  --corner: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #071d1c;
+    --text: #e8f2ef;
+    --soft: #a3bfb9;
+    --line: #23504c;
+    --link: #8fd6ca;
+    --day-0: #2f5a55;
+    --day-1: #2d7a71;
+    --day-2: #4ba497;
+    --day-3: #86cfc3;
+    --day-4: #d3f3ec;
+  }
+}

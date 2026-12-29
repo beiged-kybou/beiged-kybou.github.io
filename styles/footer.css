@@ -1,0 +1,9 @@
+/* WHAT THIS FILE IS: the last lines of the page. */
+.footer {
+  max-width: var(--page-width);
+  margin: var(--section-space) auto 0;
+  padding: 1.5rem var(--page-edge) 3rem;
+  color: var(--soft);
+  font-size: var(--size-small);
+}
+.footer p + p { margin-top: 0.25rem; }

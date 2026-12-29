@@ -1,0 +1,10 @@
+/* WHAT THIS FILE IS: the Contact section. */
+.contact-text { max-width: 40rem; font-size: var(--size-lead); line-height: 1.45; }
+.contact-links { margin-top: 1.5rem; }
+.contact-links div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; padding-block: 0.375rem; }
+.contact-links dt { color: var(--soft); }
+.contact-links a { font-weight: 600; overflow-wrap: anywhere; }
+
+@media (max-width: 40rem) {
+  .contact-links div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

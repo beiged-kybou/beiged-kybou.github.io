@@ -1,0 +1,29 @@
+/* WHAT THIS FILE IS: the cover over the matrix, and the arrow buttons, while someone plays without looking. */
+.matrix-cover {
+  position: absolute;
+  inset: calc(var(--column-head) + 3px) 3px 3px calc(var(--row-head) + 3px);
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  padding: 1.5rem;
+  border-radius: var(--corner);
+  background: #000;
+  color: #fff;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  animation: cover-falls 260ms ease-out;
+}
+.matrix-cover[hidden] { display: none; }
+.matrix-cover:focus-visible { background: #000; color: #fff; outline: 3px solid var(--here); outline-offset: -3px; box-shadow: none; }
+
+@keyframes cover-falls { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* the yellow cell and the yellow numbers would give the place away */
+.is-covered .matrix-cursor { visibility: hidden; }
+.is-covered .matrix-table th.is-here { color: var(--deep-soft); }
+
+.matrix-pad { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 0.75rem; }
+.matrix-pad[hidden], .matrix-actions[hidden] { display: none; }

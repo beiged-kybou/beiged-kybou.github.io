@@ -1,0 +1,18 @@
+/* WHAT THIS FILE IS: buttons. .button is the quiet one, .button-main the important one. */
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--corner);
+  background: transparent;
+  color: inherit;
+  font: 600 1rem / 1.2 var(--font);
+  cursor: pointer;
+}
+.button:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.button svg { display: block; width: 1rem; height: 1rem; fill: currentColor; }
+
+.button-main { background: var(--deep-text); border-color: var(--deep-text); color: var(--here-text); }
+.button-main:hover { background: #fff; box-shadow: 0 0 0 1.5px var(--deep-text); }
+
+.button:focus-visible { background: var(--here); border-color: var(--here); color: var(--here-text); }

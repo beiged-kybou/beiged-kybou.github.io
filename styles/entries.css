@@ -1,0 +1,26 @@
+/* WHAT THIS FILE IS: lists with a date on the right: research, experience, leadership, awards, education. */
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  gap: 0.25rem 2rem;
+  padding-block: 1.375rem;
+  border-top: 1px solid var(--line);
+}
+.entry h3 { font-size: 1.25rem; font-weight: 700; }
+.entry h3 + p, .entry-place { margin-top: 0.25rem; }
+.entry-when { color: var(--soft); }
+
+.points { margin-top: 0.5rem; }
+.points li + li { margin-top: 0.25rem; }
+
+.roles { margin-top: 0.5rem; }
+.roles li { display: flex; flex-wrap: wrap; gap: 0 1rem; padding-block: 0.1875rem; }
+.role-when, .role-note { color: var(--soft); }
+.role-note { flex-basis: 100%; font-size: var(--size-small); }
+
+.list-title { margin-top: 2rem; font-size: 1.25rem; font-weight: 700; }
+.words { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-top: 0.625rem; }
+
+@media (max-width: 40rem) {
+  .entry { grid-template-columns: minmax(0, 1fr); }
+}

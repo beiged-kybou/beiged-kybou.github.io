@@ -1,0 +1,106 @@
+/*
+  WHAT THIS FILE IS
+    The matrix: a table between two square brackets, as in a maths book, and the yellow cursor.
+
+  SIZES YOU MAY WANT TO CHANGE
+    --row-head  width of the field names on the left
+    --cell      height of a cell
+    --gap       space between cells
+*/
+.matrix { --row-head: 7rem; --column-head: 2rem; --cell: 5.25rem; --gap: 6px; }
+
+.matrix-frame { position: relative; isolation: isolate; }
+
+/* the two brackets */
+.matrix-frame::before, .matrix-frame::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--column-head) - 4px);
+  bottom: -4px;
+  width: 0.875rem;
+  border: 3px solid var(--deep-text);
+  pointer-events: none;
+}
+.matrix-frame::before { left: calc(var(--row-head) - 4px); border-right: 0; }
+.matrix-frame::after { right: -4px; border-left: 0; }
+
+.matrix-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.matrix-table td, .matrix-table th { padding: 0; }
+.matrix-table thead td { width: var(--row-head); }
+.matrix-table thead th {
+  height: var(--column-head);
+  padding-bottom: 0.625rem;
+  color: var(--deep-soft);
+  font-size: 1rem;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.matrix-table tbody th {
+  padding-right: 0.75rem;
+  color: var(--deep-soft);
+  font-size: var(--size-small);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+.row-number { display: block; font-size: 1rem; }
+.row-name { font-weight: 400; }
+.matrix-table th.is-here { color: var(--here); }
+
+.matrix-table tbody td { position: relative; height: var(--cell); }
+.cell {
+  position: absolute;
+  inset: calc(var(--gap) / 2);
+  display: grid;
+  place-content: center;
+  padding: 0.25rem;
+  border-radius: var(--corner);
+  background: var(--deep-cell);
+  color: var(--deep-text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+.cell-empty { background: none; border: 1.5px dashed var(--deep-line); }
+
+/* the yellow cursor slides under the text of the cell */
+.matrix-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0;
+  pointer-events: none;
+  transition: transform 150ms ease-out;
+}
+.matrix-cursor::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--gap) / 2 - 2px);
+  border-radius: calc(var(--corner) + 1px);
+  background: var(--here);
+}
+.is-here .cell { z-index: 2; background: none; border-color: transparent; color: var(--here-text); }
+.cell:focus-visible { outline: 3px solid var(--deep-text); outline-offset: 1px; box-shadow: none; }
+
+/* without JavaScript the yellow marks still find their cell */
+td:target .cell { background: var(--here); color: var(--here-text); }
+
+.matrix-panel { margin-top: 1.5rem; }
+.matrix-status { min-height: 4.75rem; color: var(--deep-text); }
+.matrix-status .address { font-size: 1rem; }
+.matrix-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.matrix-hint { color: var(--deep-soft); font-size: var(--size-small); }
+
+/* finger-only screens have no arrow keys */
+@media (hover: none) { .matrix-hint { display: none; } }
+
+@media (max-width: 40rem) {
+  .matrix { --row-head: 1.75rem; --cell: 4.25rem; --gap: 4px; }
+  .cell { font-size: 0.8125rem; padding: 0.125rem; }
+  .row-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .matrix-table tbody th { padding-right: 0; }
+  .matrix-status { min-height: 6.5rem; }
+}

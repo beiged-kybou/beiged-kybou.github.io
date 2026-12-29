@@ -1,0 +1,19 @@
+/* WHAT THIS FILE IS: the Skills section, with the addresses of the projects that prove each skill. */
+.skills > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.375rem 2rem;
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+.skills dt { font-weight: 700; }
+.skills ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.skills li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.125rem; }
+.skills li > span { margin-right: 0.125rem; }
+/* quiet here, because there are many of them. They turn yellow when you point at them. */
+.skills .address { padding-inline: 0.15em; background: none; color: var(--soft); font-weight: 400; vertical-align: 0; }
+.skills .address:hover, .skills .address:focus-visible { background: var(--here); color: var(--here-text); }
+
+@media (max-width: 40rem) {
+  .skills > div { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,3 @@
+# The finished website. It is rebuilt from the other folders every time, so it is not stored.
+dist/
+node_modules/

@@ -1,0 +1,13 @@
+{
+  "name": "beiged-kybou.github.io",
+  "description": "The personal website and CV of Mahmudul Hasan Sakib",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.js",
+    "build": "node tools/build.js",
+    "test": "node tools/build.js && node --test tests/*.test.js",
+    "activity": "node tools/fetch-activity.js"
+  },
+  "engines": { "node": ">=22" }
+}

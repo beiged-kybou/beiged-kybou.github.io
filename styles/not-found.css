@@ -1,0 +1,5 @@
+/* WHAT THIS FILE IS: the "page not found" page. */
+.not-found { display: grid; min-height: 100vh; align-content: center; background: var(--deep); color: var(--deep-text); }
+.not-found h1 { max-width: 18ch; font-size: var(--size-headline); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.not-found p { margin-top: 1.5rem; }
+.not-found a { color: inherit; }
